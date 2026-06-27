@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset='utf-8'><title>你的翻牌能力体检报告</title><style>
+    :root{--ink:#172026;--muted:#647180;--line:#d9dee7;--soft:#fbfcfe;--blue:#1f6feb;--blue-soft:#eef6ff;--card:#ffffff;--warn:#fff8ec}
+    body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;margin:32px;background:#f6f8fb;color:var(--ink);font-size:16px;line-height:1.55}
+    main{max-width:1180px;margin:0 auto}.section,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:26px;margin:26px 0;box-shadow:0 8px 24px rgba(23,32,38,.04)}
+    .section{border-top:5px solid #dbeafe} code{background:#eef2f7;padding:2px 5px;border-radius:4px;font-size:13px} h1{margin:0 0 10px;font-size:34px;line-height:1.15} h2{margin:0;font-size:25px;line-height:1.25} h3{font-size:19px;line-height:1.35}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px} th,td{border:1px solid #e1e6ee;padding:10px 11px;text-align:left;vertical-align:top} th{background:#f2f5f9}
+    .muted{color:var(--muted)} .section-lead{font-size:15px;color:#354252;line-height:1.65;max-width:920px}
+    .section-header{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:start;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #e8edf5}
+    .section-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#172026;color:white;font-size:24px;box-shadow:0 10px 22px rgba(23,32,38,.12)}
+    .section-kicker{display:flex;gap:8px;align-items:center;margin-bottom:5px} .section-kicker span{font-weight:900;color:var(--blue)} .section-kicker em{font-style:normal;background:#eaf2ff;color:#1f5fbf;border:1px solid #bfd7ff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+    .section-header p{margin:6px 0 0;color:#4e5d6d;line-height:1.55}
+    .module-role{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:stretch;border:1px solid #d7e2ee;border-radius:14px;background:#fbfcfe;padding:12px;margin:12px 0 20px}
+    .module-role span{display:grid;place-items:center;background:#172026;color:white;border-radius:12px;font-weight:800;text-align:center} .module-role div{background:white;border:1px solid #e8edf5;border-radius:10px;padding:10px;line-height:1.55;color:#354252}
+    .fold-panel{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:12px;margin:14px 0} .fold-panel summary{font-weight:800;cursor:pointer;color:#25313d}
+    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch} .table-scroll table{min-width:720px}
+    .stage-conclusion{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:stretch;border:1px solid #cfe1f5;border-radius:14px;background:linear-gradient(135deg,#f7fbff,#eef6ff);padding:18px;margin:14px 0 18px}
+    .stage-conclusion h3{font-size:24px;margin:6px 0 8px} .stage-conclusion p{line-height:1.65;margin:0;color:#354252}
+    .eyebrow{display:inline-block;font-weight:800;color:#1f6feb;background:#eaf2ff;border:1px solid #bfd7ff;border-radius:999px;padding:3px 10px;font-size:13px}
+    .coach-action{background:white;border:1px solid #dbe7f5;border-radius:12px;padding:14px} .coach-action strong{display:block;margin-bottom:8px}
+    .flow-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 20px}
+    .flow-step{position:relative;border:1px solid #e1e6ee;border-radius:12px;padding:14px;background:#fbfcfe;min-height:112px}
+    .flow-step span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f6feb;color:white;font-weight:800;margin-bottom:8px}
+    .flow-step strong{display:block;margin-bottom:6px} .flow-step p{margin:0;color:#647180;font-size:13px;line-height:1.45}
+    .top-gap-source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 18px}
+    .top-gap-source-card{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#fff,#f8fbff);padding:16px}
+    .top-gap-source-card h3{margin:0 0 12px;font-size:18px;line-height:1.35} .top-gap-source-card p{line-height:1.6;color:#354252}
+    .source-card-body{display:grid;gap:10px;margin:10px 0} .source-card-body div{border:1px solid #e8edf5;border-radius:10px;background:white;padding:12px}
+    .source-card-body ul{margin:8px 0 0;padding-left:18px;color:#4e5d6d;line-height:1.55} .module-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+    .module-tags code{display:inline-block;margin:0 4px 6px 0;line-height:1.3} .next-mapping{border-top:1px solid #e8edf5;padding-top:10px;margin-bottom:0}
+    .supporting-signals{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:12px;margin:16px 0}
+    .supporting-signals summary{font-weight:800;cursor:pointer}
+    .analysis-showcase{display:grid;grid-template-columns:0.95fr 1.05fr;gap:16px;align-items:stretch;margin:16px 0 20px}
+    .insight-panel{border:1px solid #d7e2ee;border-radius:12px;padding:18px;background:linear-gradient(135deg,#fff,#f3f8ff)}
+    .insight-panel ul{padding-left:20px;line-height:1.7}
+    .gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .gap-card{border:1px solid #e1e6ee;border-radius:12px;padding:14px;background:#fbfcfe}
+    .gap-head{display:flex;justify-content:space-between;gap:12px;align-items:center} .gap-head span{font-weight:800;color:#1f6feb}
+    .bar{height:7px;background:#e8edf5;border-radius:999px;overflow:hidden;margin:10px 0} .bar i{display:block;height:100%;background:#1f6feb;border-radius:999px}
+    .gap-card p{margin:0;color:#4e5d6d;line-height:1.55} .basis-block{margin-top:12px;border-top:1px solid #e8edf5;padding-top:10px}
+    .basis-block strong{font-size:13px} .basis-block ul{margin:8px 0 0;padding-left:18px;color:#4e5d6d;font-size:13px;line-height:1.55}
+    .score-detail{margin-top:10px;background:white;border:1px solid #e8edf5;border-radius:8px;padding:10px} .score-detail summary{cursor:pointer;font-weight:700}
+    .score-detail ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px} .score-detail li{display:grid;grid-template-columns:1fr 44px 1.5fr;gap:8px;align-items:center;font-size:13px}
+    .score-detail li strong{color:#1f6feb;text-align:right} .score-detail li em{font-style:normal;color:#647180}
+    .field-help{margin-top:18px;border:1px solid #e1e6ee;border-radius:10px;padding:12px;background:#fbfcfe}
+    .teaching-chain{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0;padding:12px 14px;border:1px solid #d7e2ee;border-radius:12px;background:#fbfcfe}
+    .teaching-chain span{background:#172026;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700} .teaching-chain i{font-style:normal;color:#647180}
+    .priority-details{border:1px solid #e1e6ee;border-radius:12px;padding:12px;background:#fbfcfe;margin-top:14px} .priority-details summary{font-weight:800;cursor:pointer}
+    .philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 20px}
+    .philosophy-card{border:1px solid #d7e2ee;border-radius:12px;padding:15px;background:linear-gradient(135deg,#ffffff,#f5f9ff)}
+    .philosophy-card h3{margin-top:0} .philosophy-card p{line-height:1.6;color:#354252}
+    .lesson-brief{border:1px solid #d7e2ee;border-radius:12px;background:#fbfcfe;padding:14px;margin:14px 0}
+    .lesson-brief p{margin:6px 0 0;color:#4e5d6d;line-height:1.6}
+    .case-match-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 18px}
+    .case-match-card{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f7fbff);padding:16px}
+    .case-match-card h3{margin:0 0 12px;font-size:18px;line-height:1.35}
+    .case-card-grid{display:grid;gap:10px} .case-card-grid div{border:1px solid #e8edf5;border-radius:10px;background:white;padding:11px}
+    .case-card-grid strong{display:block;margin-bottom:6px} .case-card-grid p{margin:0;color:#4e5d6d;line-height:1.55}
+    .case-card-grid ul{margin:6px 0 0;padding-left:18px;color:#4e5d6d;line-height:1.55}
+    .case-usage-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #d7e2ee;border-radius:12px;background:#fbfcfe;padding:12px;margin:12px 0}
+    .case-usage-note span{background:white;border:1px solid #e8edf5;border-radius:999px;padding:5px 10px;color:#354252}
+    .case-card{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:16px;margin:12px 0 18px}
+    .case-card h4{margin:0 0 10px;font-size:17px} .case-card p{line-height:1.6}
+    .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+    .case-grid div{background:white;border:1px solid #e8edf5;border-radius:10px;padding:12px} .case-grid p,.case-grid ol,.case-grid ul{margin:8px 0 0;color:#4e5d6d;line-height:1.55}
+    .concept-map-table th{background:#172026;color:white} .concept-map-table td:nth-child(1){font-weight:800;color:#1f6feb}
+    .case-cluster-card{background:linear-gradient(135deg,#ffffff,#f8fbff);padding:18px}
+    .case-concept-tag{display:inline-block;background:#eaf2ff;border:1px solid #bfd7ff;color:#1f6feb;border-radius:999px;padding:4px 10px;font-weight:800;margin-bottom:10px}
+    .case-teaching-goal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+    .case-teaching-goal div,.flagship-hand{background:white;border:1px solid #e8edf5;border-radius:12px;padding:12px}
+    .case-teaching-goal p,.flagship-hand p{margin:6px 0 0;color:#4e5d6d;line-height:1.55}
+    .flagship-hand{border-color:#bfd7ff;background:linear-gradient(135deg,#ffffff,#eef6ff)} .flagship-hand strong{display:inline-block;background:#172026;color:white;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+    .flagship-hand p:first-of-type{font-size:18px;font-weight:900;color:#172026}
+    .similar-hand-list{margin:14px 0} .similar-hand-list h4{margin:0 0 8px}
+    .similar-hand-list table{font-size:14px;background:white} .similar-hand-list td:nth-child(1){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#354252}
+    .similar-hand-list td:nth-child(4){font-weight:800;color:#1f6feb} .similar-hand-list td:nth-child(4)::before{content:'# ';color:#647180}
+    .appendix-panel{background:#fffaf0;border:1px solid #f0d6a7;border-radius:12px;padding:10px}
+    .training-goal-card,.training-simulator-entry{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f7fbff);padding:16px;margin:14px 0}
+    .training-goal-card p,.training-simulator-entry p{line-height:1.65;color:#354252}
+    .training-task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+    .training-task-card{border:1px solid #d7e2ee;border-radius:14px;background:#fbfcfe;padding:16px}
+    .training-task-card h3{margin:0 0 10px;font-size:18px} .training-task-card p,.training-task-card li{line-height:1.55;color:#4e5d6d}
+    .student-demo-card{border:1px solid #bfd7ff;border-radius:16px;background:linear-gradient(135deg,#ffffff,#eef6ff);padding:18px;margin:14px 0}
+    .demo-hand-title{display:grid;gap:6px;margin-bottom:14px} .demo-hand-title span{display:inline-block;width:max-content;background:#172026;color:white;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
+    .demo-hand-title h3{font-size:26px;margin:0} .demo-hand-title p{margin:0;color:#354252;line-height:1.6}
+    .student-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+    .student-step-grid div{border:1px solid #d7e2ee;border-radius:12px;background:white;padding:14px} .student-step-grid strong{display:block;margin-bottom:8px;color:#1f6feb}
+    .student-step-grid p{margin:0;color:#4e5d6d;line-height:1.6} .student-note{border-left:4px solid #1f6feb;background:white;border-radius:0 10px 10px 0;padding:10px 12px;margin:14px 0 0;color:#354252}
+    .student-training-group{border:1px solid #d7e2ee;border-radius:14px;background:#fbfcfe;padding:16px;margin:16px 0} .student-training-group h3{margin:0 0 8px}
+    .student-data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+    .student-data-card{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f7fbff);padding:16px} .student-data-card strong{display:block;font-size:20px;margin-bottom:8px;color:#172026}
+    .student-data-card p{margin:0;color:#4e5d6d;line-height:1.6}
+    .training-hand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .training-hand-card{border:1px solid #e1e6ee;border-radius:12px;background:white;padding:14px} .training-hand-card h4{font-size:18px;margin:0 0 10px}
+    .training-hand-card dl{display:grid;gap:7px;margin:0 0 10px} .training-hand-card dl div{display:grid;grid-template-columns:76px 1fr;gap:8px;border-bottom:1px solid #eef2f7;padding-bottom:6px}
+    .training-hand-card dt{color:#647180;font-size:13px} .training-hand-card dd{margin:0;color:#172026;font-weight:700} .training-hand-card ul{margin:8px 0 0;padding-left:18px;color:#4e5d6d;line-height:1.5}
+    .coach-help-card{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f7fbff);padding:16px} .coach-help-card p,.coach-help-card li{line-height:1.65;color:#354252}
+    .training-source{background:white;border:1px solid #e8edf5;border-radius:12px;padding:12px;margin:12px 0}
+    .training-source ol{padding-left:18px;margin:8px 0 0}
+    .completion-checklist{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:14px;margin:14px 0}
+    .completion-checklist h3{margin-top:0} .completion-checklist li,.completion-checklist p{line-height:1.6;color:#354252}
+    .coach-decision-panel{border:1px solid #d7e2ee;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f7fbff);padding:16px}
+    .decision-table th{width:180px;background:#172026;color:white} .decision-table td{line-height:1.8;background:white} .decision-highlight th{background:#1f6feb} .decision-highlight td{background:#eef6ff;font-weight:700}
+    .student-stage-layout{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;align-items:stretch;margin:14px 0}
+    .student-card{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center;border:1px solid #d7e2ee;border-radius:12px;padding:18px;background:linear-gradient(135deg,#fbfcfe,#eef7ff)}
+    .avatar{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#172026;color:#fff;font-size:30px;font-weight:800;box-shadow:0 8px 20px #17202622}
+    .stage-pill{display:inline-block;background:#e8f7ef;color:#11653d;border:1px solid #9ed9b9;border-radius:999px;padding:3px 9px;font-weight:700}
+    .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .metric-grid div{border:1px solid #e1e6ee;border-radius:10px;background:#fbfcfe;padding:14px}
+    .metric-grid strong{display:block;font-size:24px;color:#172026;margin-bottom:4px} .metric-grid span{color:#647180;font-size:13px}
+    .stage-summary-callout{border-left:4px solid #1f6feb;background:#f6f9fe;padding:12px 14px;margin:16px 0;line-height:1.65;color:#354252}
+    .evidence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 16px}
+    .evidence-grid article{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:14px} .evidence-grid span{display:block;color:#647180;font-size:13px;margin-bottom:6px}
+    .evidence-grid strong{display:block;font-size:18px;margin-bottom:6px} .evidence-grid p{margin:0;line-height:1.55;color:#4e5d6d}
+    .diagnosis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 18px}
+    .diagnosis-card{border:1px solid #d7e2ee;border-radius:12px;background:linear-gradient(135deg,#ffffff,#f6faff);padding:16px}
+    .diagnosis-card h3{margin:0 0 10px;font-size:18px} .diagnosis-card ul{margin:0 0 12px;padding-left:18px;color:#354252;line-height:1.55}
+    .diagnosis-card p{margin:0;border-top:1px solid #e8edf5;padding-top:12px;color:#4e5d6d;line-height:1.6}
+    .stage-metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 20px}
+    .stage-metric-grid article{border:1px solid #e1e6ee;border-radius:12px;background:#fbfcfe;padding:14px;min-height:132px}
+    .stage-metric-grid span{display:block;color:#647180;font-size:13px;margin-bottom:6px} .stage-metric-grid strong{display:block;font-size:20px;margin-bottom:8px;color:#172026}
+    .stage-metric-grid p{margin:0;line-height:1.5;color:#4e5d6d;font-size:13px}
+    .loss-note{border-left:4px solid #d97706;background:#fff8ec;color:#6f4100;padding:10px 12px;line-height:1.6;border-radius:0 8px 8px 0}
+    .top-problem-grid{display:grid;gap:14px;margin:12px 0 18px}
+    .top-problem-card{display:grid;grid-template-columns:48px 1fr;gap:12px;border:1px solid #d7e2ee;border-radius:14px;background:#fff;padding:16px}
+    .problem-rank{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#172026;color:white;font-weight:800}
+    .top-problem-card h3{margin:0 0 6px;font-size:20px} .top-problem-card dl{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+    .top-problem-card dl div{border:1px solid #e8edf5;border-radius:10px;background:#fbfcfe;padding:10px} .top-problem-card dt{color:#647180;font-size:12px} .top-problem-card dd{margin:4px 0 0;font-weight:800;color:#172026}
+    .top-problem-card p{grid-column:2;margin:4px 0;line-height:1.6;color:#354252}
+    .loss-box{grid-column:2;border:1px solid #f0d6a7;background:#fffaf0;border-radius:10px;padding:12px;margin:6px 0}
+    .loss-box strong{display:block;color:#8a4b00;margin-bottom:5px} .loss-box span{display:inline-block;background:#ffe9bd;color:#7a3f00;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+    .loss-box p{margin:8px 0 0;color:#5d4b32}
+    .estimation-note{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:12px} .estimation-note h4{margin:0 0 8px} .estimation-note p{line-height:1.6;color:#4e5d6d}
+    .stage-explainer{margin-top:14px;border:1px solid #e1e6ee;border-radius:10px;padding:12px;background:#fbfcfe}
+    .stage-detail{border-top:1px solid #e1e6ee;padding:10px 0} .stage-detail:first-of-type{border-top:0} .stage-detail summary{font-weight:700;cursor:pointer}
+    .radar-wrap{background:#fbfcfe;border:1px solid #e1e6ee;border-radius:10px;padding:12px;text-align:center} .radar-wrap svg{max-width:360px;width:100%;height:auto}
+    .radar-grid{fill:none;stroke:#d7dee8;stroke-width:1} .radar-axis{stroke:#e1e6ee;stroke-width:1} .radar-area{fill:#2f80ed33;stroke:#2f80ed;stroke-width:2} .radar-label{font-size:11px;fill:#354252}
+    .path-list{list-style:none;padding:0;display:grid;gap:10px} .path-list li{display:grid;grid-template-columns:44px 150px 1fr;gap:12px;align-items:start;border:1px solid #e1e6ee;border-radius:10px;padding:12px;background:#fbfcfe}
+    .path-list span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#172026;color:white;font-weight:700} .path-list p{margin:0}
+    @media (max-width: 900px){
+      body{margin:16px;font-size:15px} main{max-width:100%} .section,.card{padding:18px;margin:18px 0}
+      .section-header{grid-template-columns:44px 1fr} .section-icon{width:40px;height:40px;border-radius:12px;font-size:20px} h1{font-size:28px} h2{font-size:22px}
+      .module-role,.stage-conclusion,.analysis-showcase,.case-teaching-goal,.case-grid,.student-stage-layout{grid-template-columns:1fr}
+      .top-gap-source-grid,.case-match-grid,.training-task-grid,.training-hand-grid,.student-step-grid,.student-data-grid,.diagnosis-grid,.metric-grid{grid-template-columns:1fr}
+      .stage-metric-grid{grid-template-columns:repeat(2,1fr)} .flow-strip{grid-template-columns:repeat(2,1fr)}
+      .top-problem-card{grid-template-columns:1fr} .top-problem-card dl,.top-problem-card p,.loss-box{grid-column:1} .top-problem-card dl{grid-template-columns:repeat(2,1fr)}
+      .decision-table th{width:120px} .table-scroll table{min-width:680px}
+    }
+    @media print{
+      body{background:white;margin:0;color:#111} main{max-width:none} .section,.card{box-shadow:none;border-color:#bbb;break-inside:avoid;margin:14px 0}
+      .section-icon,.module-role span,.problem-rank,.teaching-chain span,.flagship-hand strong{background:#111!important;color:white!important}
+      .stage-conclusion,.top-gap-source-card,.case-match-card,.case-cluster-card,.training-goal-card,.training-simulator-entry,.coach-decision-panel{background:white!important}
+      details{break-inside:avoid} a{color:#111}
+    }
+    </style></head><body><main>
+        <section class='section'><h1>你的翻牌能力体检报告</h1>
+        <p>这不是求解器答案，也不是说你每手牌都打错了。</p>
+        <p>这份报告只帮你练一个翻牌前 10 秒的判断顺序：<strong>先说下注目的 → 再分类牌面 → 最后选尺度</strong>。你现在不是要背单手牌答案，而是学会在类似场景里重复使用这套思考顺序。</p></section>
+        <section class='section'>
+    <h2>你现在最先修 3 个翻牌问题</h2>
+    <div class='case-match-grid'>
+        <article class='case-match-card'>
+          <h3>1. 下注目的不清</h3>
+          <p><strong>这是什么意思：</strong>下注前先回答：我是为了价值、诈唬、保护，还是不让对手免费看牌？</p>
+          <p><strong>代表手牌：</strong>QTs on AT2</p>
+          <p><strong>下次打牌前先问：</strong>我下注到底想让哪些牌弃牌？哪些更差牌会继续？</p>
+        </article>
+        
+        <article class='case-match-card'>
+          <h3>2. 牌面分类不稳定</h3>
+          <p><strong>这是什么意思：</strong>先判断这是两高带一低、成对干燥，还是高牌干燥。不同牌面不能用同一种打法。</p>
+          <p><strong>代表手牌：</strong>paired board selected cases</p>
+          <p><strong>下次打牌前先问：</strong>这是哪类牌面？这个牌面对翻前进攻者还是 BB 更有利？</p>
+        </article>
+        
+        <article class='case-match-card'>
+          <h3>3. 尺度选择容易默认化</h3>
+          <p><strong>这是什么意思：</strong>1/3、1/2、2/3 不是习惯按钮，要看下注目的和牌面结构。</p>
+          <p><strong>代表手牌：</strong>ATo on Q73r</p>
+          <p><strong>下次打牌前先问：</strong>我选 check、1/3、1/2 还是更大？这个尺度服务什么目的？</p>
+        </article>
+        </div>
+    </section>
+        <section class='section'>
+    <h2>先看一手示范</h2>
+    <article class='student-demo-card'>
+      <div class='demo-hand-title'>
+        <span>示范手牌</span>
+        <h3>QTs on AT2</h3>
+        <p>场景：SRP 单挑底池，Hero 是 <strong>IP 翻前进攻者</strong>，对手是 <strong>BB 防守</strong>。</p>
+      </div>
+      <div class='student-step-grid'>
+        <div>
+          <strong>1. 牌面类型</strong>
+          <p>这是两高带一低牌面。进攻方更容易有强 Ax、两对和强顶对，所以有更明显的<strong>坚果优势</strong>。</p>
+        </div>
+        <div>
+          <strong>2. 下注目的</strong>
+          <p>下注不是因为“我有 QTs”，而是为了价值、弃牌率、保护，以及阻止 BB 免费实现权益。</p>
+        </div>
+        <div>
+          <strong>3. 尺度选择</strong>
+          <p>这类牌面可以考虑 1/2 pot 或更大压力，而不是所有翻牌都默认 1/3。</p>
+        </div>
+      </div>
+      <p class='student-note'>这手牌的重点不是背答案，而是学会先按这三步想。</p>
+    </article>
+    </section>
+        <section class='section'>
+    <h2>为什么系统先让你练这 3 个</h2>
+    <p class='section-lead'>这部分只解释数据来源，不是评分，也不是 EV 结论。你只需要知道：这些问题在样本里反复出现，而且已经有代表手牌可以开始练。</p>
+    <div class='student-data-grid'>
+        <article class='student-data-card'>
+          <strong>111 个可复盘翻牌局面</strong>
+          <p>系统在 GG RushCash 10k 样本里识别到足够多 SRP IP PFR vs BB 翻牌局面，说明这不是只讲概念，可以用你的真实手牌复盘。</p>
+        </article>
+        
+        <article class='student-data-card'>
+          <strong>27 个复盘候选</strong>
+          <p>系统从这些局面里筛出更适合拿来讲课的手牌。第一轮不用你自己从数据库里找。</p>
+        </article>
+        
+        <article class='student-data-card'>
+          <strong>3 个优先训练主题</strong>
+          <p>这些手牌集中指向下注目的、牌面分类和尺度选择，所以这轮先练这三件事，而不是同时修全部问题。</p>
+        </article>
+        </div>
+    </section>
+        <section class='section'><h2>用这 3 类手牌理解你的问题</h2>
+    <article class='card'><h3>1. 两高带一低：强牌优势明显时要敢下大一点</h3>
+    <p><strong>你要练的问题：</strong> 这类牌面不是普通高牌干燥面，进攻方通常有更强坚果优势。</p>
+    <p><strong>用这手牌理解：</strong> QTs on AT2</p>
+    <p><strong>下次记住一句话：</strong> 两高带一低时，考虑 1/2 底池或更大下注，给 BB 的单对和受限范围压力。</p>
+    <p><strong>打牌前自问：</strong> 我下注到底想让哪些牌弃牌？哪些更差牌会继续？为什么不是默认 1/3？</p>
+    <p><strong>容易卡住的地方：</strong> 用太小的下注处理明显坚果优势面。</p>
+    <p><strong>需要教练带你讲的点：</strong> 这类牌面怎么分类、下注目的是什么、尺度为什么这样选。</p></article>
+    
+    <article class='card'><h3>2. 成对干燥面：可以用小注低成本施压</h3>
+    <p><strong>你要练的问题：</strong> 成对干燥面上，小注能便宜攻击 BB 的空气和弱高牌。</p>
+    <p><strong>用这手牌理解：</strong> selected paired-board cases on paired dry / semi-wet</p>
+    <p><strong>下次记住一句话：</strong> 成对干燥面不要害怕小注，先用 1/3 底池测试 BB 的宽防守范围。</p>
+    <p><strong>打牌前自问：</strong> 这是成对干燥还是半湿润牌面？为什么可以用小注低成本施压？</p>
+    <p><strong>容易卡住的地方：</strong> 觉得没击中就放弃，让 BB 免费看转牌。</p>
+    <p><strong>需要教练带你讲的点：</strong> 这类牌面怎么分类、下注目的是什么、尺度为什么这样选。</p></article>
+    
+    <article class='card'><h3>3. 高牌干燥面：不要只看自己有没有击中</h3>
+    <p><strong>你要练的问题：</strong> 这类牌面很常见。如果只看自己有没有击中，会错过大量低成本施压机会。</p>
+    <p><strong>用这手牌理解：</strong> ATo on Q73r</p>
+    <p><strong>下次记住一句话：</strong> 看到 K/Q/J 高干燥面，先问：我是否有范围优势，可以用 1/3 小注施压？</p>
+    <p><strong>打牌前自问：</strong> 这个 Q/K/J 高干燥面，我是否有范围优势？1/3 小注想攻击哪些牌？</p>
+    <p><strong>容易卡住的地方：</strong> 没击中就自动过牌。</p>
+    <p><strong>需要教练带你讲的点：</strong> 这类牌面怎么分类、下注目的是什么、尺度为什么这样选。</p></article>
+    </section>
+        <section class='section'>
+    <h2>第一轮训练怎么做</h2>
+    <div class='training-goal-card'>
+      <p><strong>第一轮不用你自己从数据库里找牌。</strong>先用报告里已经筛出来的手牌练习。如果教练需要，会再帮你补充同类牌。未来系统也可以自动生成模拟训练牌面。</p>
+      <p>每手牌只先回答三个问题：这是什么牌面？我下注为了什么？我会选什么尺度？</p>
+    </div>
+    
+            <div class='student-training-group'>
+              <h3>下注目的训练</h3>
+              <p>先不判断对错，只回答下注是为了价值、诈唬、保护，还是阻止权益实现。</p>
+              <div class='training-hand-grid'>
+    <article class='training-hand-card'>
+      <h4>QTs on AT2</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>A T 2</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>两高带一低</dd></div>
+        <div><dt>练习重点</dt><dd>下注目的 + 尺度选择</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>Q8s on KQ6</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>K Q 6</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>两高带一低</dd></div>
+        <div><dt>练习重点</dt><dd>下注目的</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>A5s on JQ2</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>J Q 2 two-tone</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>两高带一低 / 双花</dd></div>
+        <div><dt>练习重点</dt><dd>下注目的 + 牌面变化</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    </div>
+            </div>
+            
+            <div class='student-training-group'>
+              <h3>牌面分类训练</h3>
+              <p>先分类牌面，再说这个牌面是否适合 1/3 小注。</p>
+              <div class='training-hand-grid'>
+    <article class='training-hand-card'>
+      <h4>ATo on 969</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>9 6 9</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>成对半湿润</dd></div>
+        <div><dt>练习重点</dt><dd>paired dry / semi-wet 分类</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>QTo on 448</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>4 4 8</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>成对半湿润</dd></div>
+        <div><dt>练习重点</dt><dd>paired board 分类</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>AKo on 383</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>3 8 3</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>成对干燥</dd></div>
+        <div><dt>练习重点</dt><dd>小注施压</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    </div>
+            </div>
+            
+            <div class='student-training-group'>
+              <h3>尺度选择训练</h3>
+              <p>先写推荐尺度：check / 1/3 / 1/2 / 2/3，再说明为什么。</p>
+              <div class='training-hand-grid'>
+    <article class='training-hand-card'>
+      <h4>ATo on Q73r</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>Q 7 3 rainbow</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>高牌干燥</dd></div>
+        <div><dt>练习重点</dt><dd>1/3 小注逻辑</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>AQo on J73r</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>J 7 3 rainbow</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>高牌干燥</dd></div>
+        <div><dt>练习重点</dt><dd>高牌干燥面小注</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    
+    <article class='training-hand-card'>
+      <h4>A8s on J52r</h4>
+      <dl>
+        <div><dt>牌面</dt><dd>J 5 2 rainbow</dd></div>
+        <div><dt>位置/场景</dt><dd>IP PFR vs BB</dd></div>
+        <div><dt>牌面类型</dt><dd>高牌干燥</dd></div>
+        <div><dt>练习重点</dt><dd>尺度选择</dd></div>
+      </dl>
+      <ul>
+        <li>这是什么牌面？</li>
+        <li>我下注为了什么？</li>
+        <li>我会选 check、1/3、1/2 还是更大？</li>
+      </ul>
+    </article>
+    </div>
+            </div>
+            
+    </section>
+        <section class='section'>
+    <h2>为什么这份报告需要教练带你讲</h2>
+    <div class='coach-help-card'>
+      <p>报告能帮你找到高频问题，但不能替代教练判断每手牌细节。你先带着问题去上课，比直接问“这手打错了吗”更有效。</p>
+      <ul>
+        <li>同样是高牌干燥面，不同手牌、位置、对手会影响下注尺度。</li>
+        <li>为什么有些牌面可以 1/3，有些需要 1/2 或更大，需要教练结合牌面讲。</li>
+        <li>下注被 call 以后，turn 和 river 计划需要结合你的真实打法继续校准。</li>
+        <li>你只需要先看示范、选 3 手牌、写下不确定点，再发给教练讲。</li>
+      </ul>
+    </div>
+    </section>
+        <section class='section'>
+    <h2>下一步行动</h2>
+    <ol class='path-list'>
+      <li><span>1</span><strong>先看核心 3 个问题</strong><p>知道自己这轮不是练全部扑克，而是先练下注目的、牌面分类和尺度选择。</p></li>
+      <li><span>2</span><strong>看 QTs on AT2 示范</strong><p>理解三步思考：先说目的，再看牌面，最后选尺度。</p></li>
+      <li><span>3</span><strong>从训练手牌里选 3 手</strong><p>每手只写一个最不确定的问题，不用自己判断最终答案。</p></li>
+      <li><span>4</span><strong>发给教练</strong><p>让教练带你判断牌面、下注目的和下注尺度。</p></li>
+      <li><span>5</span><strong>下次打牌前只记一句</strong><p>先说目的，再看牌面，最后选尺度。</p></li>
+    </ol>
+    </section>
+        <section class='section'><details class='fold-panel'><summary>简单概念解释</summary><ul><li><strong>范围优势</strong>: 你的整体范围比对手更容易包含强牌。</li><li><strong>坚果优势</strong>: 你更常拥有最强牌或接近最强牌。</li><li><strong>小注施压</strong>: 用较小下注让对手弃掉空气和低权益牌。</li><li><strong>阻止对手免费实现权益</strong>: 不给对手免费看到下一张牌改善的机会。</li><li><strong>实战调整</strong>: 根据对手真实倾向改变默认策略。</li><li><strong>边界局面</strong>: 不能机械套用规则，需要教练复盘的复杂局面。</li></ul></details></section>
+        </main></body></html>
